@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPredict Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="dashboard-theme">
+    <!-- Navigation Bar -->
+    <nav class="nav-dark">
+        <div class="nav-wrapper">
+            <a href="/" class="brand-logo">StockPredict</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Market Dashboard</h1>
+
+        <!-- NSE Indices Section -->
+        <div class="card-section">
+            <div class="card card-nse">
+                <h2>NSE Indices</h2>
+                <ul>
+                    {% for index in indices %}
+                        <li><span class="icon"><i class="material-icons">show_chart</i></span> {{ index.name }}: <strong>{{ index.value }}</strong> ({{ index.change }})</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Market Highlights Section -->
+        <div class="card-section">
+            <div class="card card-highlight">
+                <h2>Market Highlights</h2>
+
+                <div class="highlight-category">
+                    <h3>Top Gainers</h3>
+                    <ul>
+                        {% for gainer in highlights.top_gainers %}
+                            <li>{{ gainer.symbol }}: <strong>{{ gainer.price }}</strong> ({{ gainer.change }})</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="highlight-category">
+                    <h3>Top Losers</h3>
+                    <ul>
+                        {% for loser in highlights.top_losers %}
+                            <li>{{ loser.symbol }}: <strong>{{ loser.price }}</strong> ({{ loser.change }})</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="highlight-category">
+                    <h3>Most Active Stocks</h3>
+                    <ul>
+                        {% for stock in highlights.most_active %}
+                            <li>{{ stock.symbol }}: <strong>{{ stock.volume }}</strong> Volume</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Search Section -->
+        <div class="search-container">
+            <form method="POST" action="/search">
+                <input type="text" name="symbol" placeholder="Enter Stock Symbol (e.g., AAPL)" required>
+                <button type="submit" class="btn-submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Stock Chart -->
+        {% if chart_html %}
+            <div class="card">
+                <h2>Stock Chart for {{ stock_symbol }}</h2>
+                <div>{{ chart_html | safe }}</div>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

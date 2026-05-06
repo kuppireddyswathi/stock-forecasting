@@ -1,0 +1,247 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.dark-theme {
+    background: linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
+    color: #f5e1a4; /* Beige color for text */
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: background 0.3s ease-in-out;
+}
+
+/* Navigation Bar */
+.nav-dark {
+    background: linear-gradient(45deg, #333, #555);
+    padding: 15px 0;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.brand-logo {
+    color: #f5e1a4; /* Beige color */
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.brand-logo:hover {
+    color: #a5f0e6; /* Light cyan hover effect */
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: gold; /* Beige color for headings */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+/* Section Titles */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+h2, h3 {
+    font-size: 2rem;
+}
+
+/* Lists - Adding Card Effects */
+ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+ul li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    color: #00c932; /* Default beige text color inside boxes */
+}
+
+ul li:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover Effect - Change Text Color to Black */
+ul li:hover {
+    color: #000; /* Text turns black on hover */
+}
+
+ul li span {
+    font-size: 1.2rem;
+    color: red; /* Beige color for text */
+}
+
+/* Forms with Focus and Submit Button Hover Effects */
+form {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+form input[type="text"] {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    width: 350px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #222;
+    color: #f5e1a4; /* Beige color for text */
+    outline: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+form input[type="text"]:focus {
+    border-color: #76c7c0;
+    background: #333;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    color: #a5f0e6; /* Highlight text on focus */
+}
+
+form button {
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    background-color: #76c7c0;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form button:hover {
+    background-color: #5bb7b1;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Candlestick Chart Container */
+.chart-container {
+    margin-top: 50px;
+    padding: 25px;
+    background: #333;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-container:hover {
+    background: #444;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.chart-container h2 {
+    margin-bottom: 30px;
+    color: #f5e1a4; /* Beige color */
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* Error Message */
+.error-message {
+    color: #f44336;
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Cards */
+.card {
+    background: #222;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    color: #f5e1a4; /* Beige color for text in boxes */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hover Effect - Change Text Color to Black */
+.card:hover {
+    color: #000; /* Text turns black on hover */
+}
+
+.card-title {
+    color: #f5e1a4; /* Beige color */
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .nav-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .brand-logo {
+        font-size: 1.6rem;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    form input[type="text"] {
+        width: 280px;
+        padding: 14px;
+    }
+
+    form button {
+        padding: 12px 24px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+    }
+}
